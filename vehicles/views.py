@@ -3,12 +3,11 @@ from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
 
 from accounts.permissions import IsAdminOrGestor
+from operations.models import MovementStatus
 from vehicles.exceptions import VehicleHasOpenMovementError
 from vehicles.filters import VehicleFilter
 from vehicles.models import Vehicle
 from vehicles.serializers import VehicleSerializer
-
-MOVEMENT_STATUS_OPEN = "open"
 
 
 @extend_schema_view(
@@ -73,12 +72,6 @@ class VehicleViewSet(viewsets.ModelViewSet):
         return [IsAdminOrGestor()]
 
     def perform_destroy(self, instance):
-        movements_manager = getattr(instance, "movements", None)
-        has_open_movements = (
-            movements_manager.filter(status=MOVEMENT_STATUS_OPEN).exists()
-            if movements_manager is not None
-            else False
-        )
-        if has_open_movements:
+        if instance.movements.filter(status=MovementStatus.OPEN).exists():
             raise VehicleHasOpenMovementError()
         instance.delete()

@@ -6,8 +6,7 @@ from drivers.exceptions import DriverHasOpenMovementError
 from drivers.filters import DriverFilter
 from drivers.models import Driver
 from drivers.serializers import DriverSerializer
-
-MOVEMENT_STATUS_OPEN = "open"
+from operations.models import MovementStatus
 
 
 @extend_schema_view(
@@ -68,13 +67,7 @@ class DriverViewSet(viewsets.ModelViewSet):
     search_fields = ["name", "cpf"]
 
     def perform_destroy(self, instance):
-        movements_manager = getattr(instance, "movements", None)
-        has_open_movements = (
-            movements_manager.filter(status=MOVEMENT_STATUS_OPEN).exists()
-            if movements_manager is not None
-            else False
-        )
-        if has_open_movements:
+        if instance.movements.filter(status=MovementStatus.OPEN).exists():
             raise DriverHasOpenMovementError()
         instance.is_active = False
         instance.save()
