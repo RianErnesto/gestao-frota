@@ -1,3 +1,8 @@
-from django.urls import path
+from rest_framework.routers import DefaultRouter
 
-urlpatterns = []
+from vehicles.views import VehicleViewSet
+
+router = DefaultRouter()
+router.register("", VehicleViewSet)
+
+urlpatterns = router.urls
