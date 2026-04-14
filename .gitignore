@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.env
+db.sqlite3
+*.log
+.venv/
+venv/
+media/
+docs/superpowers/
