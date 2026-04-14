@@ -1,3 +1,10 @@
-from django.urls import path
+from rest_framework.routers import DefaultRouter
 
-urlpatterns = []
+from operations.views import FuelingViewSet, MaintenanceViewSet, MovementViewSet
+
+router = DefaultRouter()
+router.register("movements", MovementViewSet)
+router.register("fuelings", FuelingViewSet)
+router.register("maintenances", MaintenanceViewSet)
+
+urlpatterns = router.urls
