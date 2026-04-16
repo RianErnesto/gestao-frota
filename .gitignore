@@ -4,9 +4,10 @@ __pycache__/
 dist/
 build/
 .env
-db.sqlite3
+*.sqlite3
 *.log
 .venv/
 venv/
 media/
+movements/
 docs/superpowers/

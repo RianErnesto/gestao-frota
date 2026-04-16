@@ -21,12 +21,12 @@ INSTALLED_APPS = [
     "django_filters",
     "drf_spectacular",
     "storages",
-    "core",
-    "accounts",
-    "drivers",
-    "vehicles",
-    "operations",
-    "seed",
+    "app.core",
+    "app.accounts",
+    "app.drivers",
+    "app.vehicles",
+    "app.operations",
+    "app.seed",
 ]
 
 MIDDLEWARE = [
@@ -90,7 +90,7 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
-    "DEFAULT_PAGINATION_CLASS": "core.pagination.StandardPagination",
+    "DEFAULT_PAGINATION_CLASS": "app.core.pagination.StandardPagination",
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend",
         "rest_framework.filters.SearchFilter",
